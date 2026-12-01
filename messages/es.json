@@ -18,8 +18,6 @@
     "signInSubmit": "Iniciar sesión",
     "signingIn": "Iniciando sesión…",
     "selectCompany": "Selecciona una empresa para continuar.",
-    "noAccount": "¿No tienes cuenta?",
-    "becomeMember": "Volverse miembro",
     "passwordResetSuccess": "Tu contraseña se actualizó. Inicia sesión con la nueva.",
     "errors": {
       "CredentialsSignin": "Correo o contraseña incorrectos.",

@@ -18,8 +18,6 @@
     "signInSubmit": "Sign in",
     "signingIn": "Signing in…",
     "selectCompany": "Select a company to continue.",
-    "noAccount": "Don't have an account?",
-    "becomeMember": "Become a member",
     "passwordResetSuccess": "Your password was updated. Sign in with the new password.",
     "errors": {
       "CredentialsSignin": "Invalid email or password.",

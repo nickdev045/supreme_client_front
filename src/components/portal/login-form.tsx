@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useTranslations } from "next-intl";
@@ -230,16 +229,6 @@ export function LoginForm() {
               : t("signInSubmit")}
         </button>
       </form>
-
-      <p className="mt-4 mb-0 text-center text-[0.88rem] text-[var(--text-muted)]">
-        {t("noAccount")}{" "}
-        <Link
-          href="/request"
-          className="font-semibold text-[var(--navy)] transition-colors duration-200 hover:text-[var(--tomato)]"
-        >
-          {t("becomeMember")}
-        </Link>
-      </p>
     </div>
   );
 }
