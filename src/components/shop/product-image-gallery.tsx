@@ -1,17 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 type ProductImageGalleryProps = {
   images: string[];
   name: string;
+  productId: string;
 };
 
-export function ProductImageGallery({ images, name }: ProductImageGalleryProps) {
+export function ProductImageGallery({ images, name, productId }: ProductImageGalleryProps) {
   const t = useTranslations("Shop");
   const [selected, setSelected] = useState(0);
   const current = images[selected] ?? null;
+
+  useEffect(() => {
+    const handlePresentationSelected = (event: Event) => {
+      const detail = (event as CustomEvent<{ productId: string; image: string | null }>).detail;
+      if (detail?.productId !== productId || !detail.image) return;
+      const imageIndex = images.indexOf(detail.image);
+      if (imageIndex >= 0) setSelected(imageIndex);
+    };
+    window.addEventListener("product-presentation-selected", handlePresentationSelected);
+    return () => window.removeEventListener("product-presentation-selected", handlePresentationSelected);
+  }, [images, productId]);
 
   if (!current) {
     return (

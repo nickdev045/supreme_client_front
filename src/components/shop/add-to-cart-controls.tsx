@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Loader2, ShoppingCartPlus } from "lucide-react";
 
@@ -50,6 +50,11 @@ export function AddToCartControls({
   );
   const selectedPresentation =
     presentationOptions.find((option) => option.id === selectedPresentationId) ?? baseOption;
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("product-presentation-selected", {
+      detail: { productId, image: selectedPresentation?.image ?? null },
+    }));
+  }, [productId, selectedPresentation?.image]);
   const rawFactor = Number(selectedPresentation?.base_quantity ?? 1);
   const factor = Number.isFinite(rawFactor) && rawFactor > 0 ? rawFactor : 1;
   const availableBaseUnits = Math.max(0, stock - inCartBaseUnits);

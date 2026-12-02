@@ -41,7 +41,7 @@ export async function ProductDetail({
       </Link>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start">
-        <ProductImageGallery images={images} name={product.name} />
+        <ProductImageGallery images={images} name={product.name} productId={product.id} />
 
         <div className="space-y-4">
           <div>

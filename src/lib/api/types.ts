@@ -54,6 +54,7 @@ export type StoreStockStatus = "in_stock" | "out_of_stock";
 export type StoreProductPresentation = {
   id: string | null;
   name: string;
+  image: string | null;
   base_quantity: number;
   price: number;
   list_price?: number;
