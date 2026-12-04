@@ -61,6 +61,7 @@ export default async function ShopProductPage({ params }: ProductPageProps) {
   const favouriteId = favouriteIdsByProductId(favourites)[product.id] ?? null;
   return (
     <ProductDetail
+      key={product.id}
       product={product}
       inCartQuantity={inCartQuantity}
       inCartBaseUnits={inCartBaseUnits}

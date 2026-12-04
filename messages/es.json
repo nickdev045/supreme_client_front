@@ -252,10 +252,12 @@
     "productPage": {
       "back": "Volver al catálogo",
       "viewDetails": "Ver detalle",
+      "addToCart": "Agregar al carrito",
+      "availableQuantity": "{count, plural, one {# unidad disponible} other {# unidades disponibles}}",
       "description": "Detalles",
       "noDescription": "Este producto no tiene más detalles.",
       "unit": "Unidad",
-      "presentation": "Presentación",
+      "presentations": "Presentaciones",
       "gallery": "Imágenes del producto",
       "imageN": "Imagen {n}"
     },

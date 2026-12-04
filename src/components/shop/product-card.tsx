@@ -37,19 +37,22 @@ export function ProductCard({
     <article className="relative flex flex-col rounded-[14px] border border-[#ddd] bg-[var(--shop-surface)] transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
       <FavouriteToggle productId={product.id} favouriteId={favouriteId} />
       <Link href={href} className="block text-inherit no-underline">
-        <div className="flex h-[110px] items-center justify-center overflow-hidden rounded-t-[14px] bg-[var(--shop-surface-muted)] sm:h-[140px]">
+        <div className={`relative flex aspect-[4/3] min-h-28 max-h-60 items-center justify-center overflow-hidden rounded-t-[14px] ${
+          product.image ? "bg-white" : "bg-[var(--shop-surface-muted)]"
+        }`}>
           {product.image ? (
+            // eslint-disable-next-line @next/next/no-img-element -- Product image hosts vary by upload/CDN config.
             <img
               src={product.image}
               alt=""
-              className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
+              className="absolute inset-0 h-full w-full object-contain p-2 sm:p-3"
             />
           ) : (
             <CatalogInitialMark name={product.name} />
           )}
         </div>
         <div className="px-2.5 pt-3 sm:px-4 sm:pt-4">
-          <h3 className="m-0 line-clamp-2 text-sm font-semibold text-[var(--navy)] sm:text-base">
+          <h3 className="m-0 line-clamp-2 text-sm leading-snug font-semibold text-[var(--text)] sm:text-base">
             {product.name}
           </h3>
           {classification ? (
@@ -64,32 +67,23 @@ export function ProductCard({
         <p className="m-0 text-[0.8rem] text-[var(--text-muted)]">
           {t("stock.quantity", { count: product.stock })}
         </p>
-        {!priced || (product.stock_status === "out_of_stock" && variant === "catalog") ? (
-          <p className="mt-2 mb-0 font-bold text-[var(--navy)]">—</p>
-        ) : variant === "recommended" ? (
-          <p className="mt-2 mb-0 font-bold text-[var(--navy)]">
+        {!priced || (!available && variant === "catalog") ? (
+          <p className="mt-2 mb-0 font-semibold text-[var(--text-muted)]">—</p>
+        ) : (
+          <p className="mt-2 mb-0 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-base leading-tight tabular-nums sm:text-lg">
             {product.list_price != null && product.list_price > product.price ? (
-              <span className="mr-1 text-[0.8rem] font-normal text-[var(--text-muted)] line-through">
+              <span className="min-w-0 text-xs wrap-break-word text-[var(--text-muted)] line-through">
                 {formatMoney(product.list_price)}
               </span>
             ) : null}
-            {formatMoney(product.price)}{" "}
-            <span className="text-[0.8rem] font-normal text-[var(--text-muted)]">
+            <span className="min-w-0 font-bold wrap-break-word text-[var(--leaf)]">
+              {formatMoney(product.price)}
+            </span>
+            <span className="min-w-0 text-xs wrap-break-word text-[var(--text-muted)] sm:text-sm">
               / {product.unit}
             </span>
           </p>
-        ) : (
-          <p className="mt-2 mb-0 font-bold text-[var(--navy)]">
-            {product.list_price != null && product.list_price > product.price ? (
-              <span className="mr-1 text-[0.8rem] font-normal text-[var(--text-muted)] line-through">
-                {formatMoney(product.list_price)}
-              </span>
-            ) : null}
-            {formatMoney(product.price)} / {product.unit}
-          </p>
         )}
-
-
 
         <div className="mt-auto flex flex-col gap-2 pt-3">
           <AddToCartControls
@@ -97,14 +91,12 @@ export function ProductCard({
             productId={product.id}
             stock={product.stock}
             available={available}
-            hasPrice={priced}
-            presentationOptions={product.presentations}
+            presentation={product.presentations?.find((option) => option.is_base) ?? product.presentations?.[0]}
             basePrice={product.price}
             baseListPrice={product.list_price}
             unit={product.unit}
             inCartQuantity={inCartQuantity}
             inCartBaseUnits={inCartBaseUnits}
-            showPresentationSelector={false}
             showPrice={false}
             layout="stack"
           />

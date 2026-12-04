@@ -79,10 +79,10 @@ export function FavouriteToggle({
           aria-pressed={saved}
           aria-label={label}
           className={[
-            "inline-flex min-h-11 items-center gap-2 rounded-[10px] border-2 px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color] duration-200",
+            "inline-flex min-h-11 items-center gap-2 rounded-[10px] border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy)]",
             saved
-              ? "border-[var(--tomato)] bg-[var(--tomato)] text-white hover:bg-white hover:text-[var(--tomato)]"
-              : "border-[var(--navy)] bg-transparent text-[var(--navy)] hover:bg-[var(--navy)] hover:text-[var(--cream)]",
+              ? "border-[var(--tomato)]/25 bg-[var(--tomato)]/5 text-[var(--tomato-hover)] hover:bg-[var(--tomato)]/10"
+              : "border-[var(--border)] bg-white text-[var(--navy)] hover:bg-[var(--shop-surface)]",
             pending ? "opacity-60" : "",
           ].join(" ")}
         >
