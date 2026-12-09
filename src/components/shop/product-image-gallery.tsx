@@ -10,33 +10,26 @@ type ProductImageGalleryProps = {
 
 export function ProductImageGallery({ images, name }: ProductImageGalleryProps) {
   const t = useTranslations("Shop");
-  const [selected, setSelected] = useState(0);
-  const current = images[selected] ?? null;
-
-  if (!current) {
-    return (
-      <div className="flex aspect-square min-h-[16rem] items-center justify-center rounded-[14px] bg-[var(--shop-surface-muted)] text-[var(--navy)]">
-        <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-white text-3xl font-bold">
-          {name.trim().charAt(0).toUpperCase() || "?"}
-        </span>
-      </div>
-    );
-  }
+  const [selected, setSelected] = useState<string | null>(null);
+  const current = selected && images.includes(selected) ? selected : (images[0] ?? null);
 
   return (
-    <div className="space-y-3">
-      <div className="overflow-hidden rounded-[14px] bg-[var(--shop-surface-muted)]">
-        {/* Product image hosts vary by upload/CDN config. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={current}
-          alt={name}
-          className="aspect-square w-full object-cover"
-        />
+    <div className="w-full min-w-0 space-y-3">
+      <div className="relative flex h-[clamp(11rem,57vw,19rem)] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-white md:h-[clamp(17rem,34vw,29rem)]">
+        {current ? (
+          // eslint-disable-next-line @next/next/no-img-element -- Product image hosts vary by upload/CDN config.
+          <img src={current} alt={name} className="absolute inset-0 h-full w-full object-contain p-3 sm:p-5" />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-[var(--shop-surface)] text-[var(--navy)]">
+            <span className="grid size-16 place-items-center rounded-full bg-white text-2xl font-bold">
+              {name.trim().charAt(0).toUpperCase() || "?"}
+            </span>
+          </div>
+        )}
       </div>
-      {images.length > 1 ? (
+      {current && images.length > 1 ? (
         <ul
-          className="m-0 flex list-none flex-wrap gap-2 p-0"
+          className="m-0 flex list-none flex-wrap justify-center gap-2 p-0"
           aria-label={t("productPage.gallery")}
         >
           {images.map((src, index) => (
@@ -44,17 +37,17 @@ export function ProductImageGallery({ images, name }: ProductImageGalleryProps) 
               <button
                 type="button"
                 aria-label={t("productPage.imageN", { n: index + 1 })}
-                aria-pressed={index === selected}
+                aria-pressed={src === current}
                 className={[
-                  "h-16 w-16 overflow-hidden rounded-[10px] border-2 p-0",
-                  index === selected
-                    ? "border-[var(--navy)]"
-                    : "border-transparent",
+                  "size-12 overflow-hidden rounded-lg border bg-white p-1 transition-colors hover:border-[var(--navy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy)] sm:size-14",
+                  src === current
+                    ? "border-[var(--navy)] ring-1 ring-[var(--navy)]"
+                    : "border-[var(--border)]",
                 ].join(" ")}
-                onClick={() => setSelected(index)}
+                onClick={() => setSelected(src)}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" className="h-full w-full object-cover" />
+                <img src={src} alt="" loading="lazy" className="h-full w-full rounded-md object-contain" />
               </button>
             </li>
           ))}

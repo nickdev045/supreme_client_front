@@ -250,9 +250,12 @@
     "productPage": {
       "back": "Back to catalog",
       "viewDetails": "View details",
+      "addToCart": "Add to cart",
+      "availableQuantity": "{count, plural, one {# unit in stock} other {# units in stock}}",
       "description": "Details",
       "noDescription": "No additional details for this product.",
       "unit": "Unit",
+      "presentations": "Presentations",
       "gallery": "Product images",
       "imageN": "Image {n}"
     },
