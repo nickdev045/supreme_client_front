@@ -163,6 +163,36 @@ export type StoreOrderPayment = {
   status: string | null;
 };
 
+export type OrderRestrictionAction = "new_orders" | "order_additions";
+export type OrderRestrictionMode = "BLOCK" | "ALLOW_WITH_NOTICE";
+export type ActionRestrictionStatus = "OPEN" | "ALLOW_WITH_NOTICE" | "BLOCK";
+
+export type OrderRestrictionWindow = {
+  id: string;
+  enabled: boolean;
+  label?: string | null;
+  days: number[];
+  start_time: string;
+  end_time: string;
+  applies_to: OrderRestrictionAction[];
+  mode: OrderRestrictionMode;
+  notice_message?: string | null;
+};
+
+export type ActionScheduleStatus = {
+  status: ActionRestrictionStatus;
+  active_windows: OrderRestrictionWindow[];
+  notice_message: string | null;
+};
+
+export type OrderScheduleEvaluation = {
+  timezone: string;
+  evaluated_at: string;
+  windows: OrderRestrictionWindow[];
+  new_orders: ActionScheduleStatus;
+  order_additions: ActionScheduleStatus;
+};
+
 export type StoreOrder = {
   id: string;
   state: string;
@@ -175,6 +205,9 @@ export type StoreOrder = {
   total: number;
   payment: StoreOrderPayment | null;
   cancellable?: boolean;
+  can_add_items?: boolean;
+  add_items_schedule?: ActionScheduleStatus;
+  order_schedule?: OrderScheduleEvaluation;
 };
 
 export type StoreOrderListMeta = {
