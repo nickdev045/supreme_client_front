@@ -175,6 +175,8 @@
       "pay": "Place order",
       "paying": "Placing order…",
       "loadError": "Could not load your cart. Please try again.",
+      "scheduleBlocked": "New orders are currently closed during this schedule.",
+      "scheduleOutOfCoverage": "You are outside regular coverage hours. You can still place your order and it will be reviewed on the next operating window.",
       "errors": {
         "session": "Your session expired. Sign in again.",
         "forbidden": "You cannot update the cart with this account.",
@@ -183,6 +185,7 @@
         "address": "Enter a delivery address or choose a saved one.",
         "noPrice": "This product has no price and cannot be added to the cart.",
         "unpriced": "Remove products without a price before placing the order.",
+        "windowClosed": "Orders are closed during this time window. Please try again during operating hours.",
         "generic": "Could not update the cart. Please try again."
       },
       "priceChanged": {
@@ -210,6 +213,24 @@
       "cancelConfirm": "Yes, cancel order",
       "cancelKeep": "Keep order",
       "canceledHint": "This order was canceled.",
+      "addItemsTitle": "Add products to this order",
+      "addItemsHint": "Price and stock are checked when the product is added.",
+      "addItemsOutOfCoverage": "Out of coverage hours: you can still add products to this order with an out-of-hours notice.",
+      "addItemsSearch": "Search for a product",
+      "addItemsSearching": "Searching products…",
+      "addItemsQuantity": "Quantity",
+      "addItemsSaving": "Adding…",
+      "addItemsSubmit": "Add to order",
+      "addItemsScheduleBlocked": "Adding products to existing orders is closed during this time window.",
+      "addItemErrors": {
+        "session": "Your session expired. Sign in again.",
+        "forbidden": "You cannot add products to this order.",
+        "closed": "This order no longer accepts additional products.",
+        "windowClosed": "Adding products is currently closed during this time window.",
+        "stock": "There is not enough stock for that quantity.",
+        "quantity": "Choose a valid available quantity.",
+        "generic": "Could not add the product. Please try again."
+      },
       "errors": {
         "session": "Your session expired. Sign in again.",
         "forbidden": "You cannot cancel this order with this account.",

@@ -175,6 +175,8 @@
       "pay": "Hacer pedido",
       "paying": "Enviando pedido…",
       "loadError": "No se pudo cargar el carrito. Inténtalo de nuevo.",
+      "scheduleBlocked": "En este horario no se pueden realizar pedidos nuevos.",
+      "scheduleOutOfCoverage": "Estás fuera del horario de cobertura habitual. Puedes hacer tu pedido con aviso de fuera de cubrimiento.",
       "errors": {
         "session": "Tu sesión expiró. Vuelve a iniciar sesión.",
         "forbidden": "No puedes modificar el carrito con esta cuenta.",
@@ -183,6 +185,7 @@
         "address": "Ingresa una dirección de entrega o elige una guardada.",
         "noPrice": "Este producto no tiene precio y no se puede agregar al carrito.",
         "unpriced": "Quita los productos sin precio antes de hacer el pedido.",
+        "windowClosed": "Los pedidos están cerrados en esta franja horaria. Intenta en el horario habilitado.",
         "generic": "No se pudo actualizar el carrito. Inténtalo de nuevo."
       },
       "priceChanged": {
@@ -210,6 +213,24 @@
       "cancelConfirm": "Sí, cancelar pedido",
       "cancelKeep": "Mantener pedido",
       "canceledHint": "Este pedido fue cancelado.",
+      "addItemsTitle": "Agregar productos a este pedido",
+      "addItemsHint": "Los precios y el stock se verificarán al agregar el producto.",
+      "addItemsOutOfCoverage": "Fuera de cobertura: puedes agregar productos a este pedido con aviso de fuera de horario.",
+      "addItemsSearch": "Buscar un producto",
+      "addItemsSearching": "Buscando productos…",
+      "addItemsQuantity": "Cantidad",
+      "addItemsSaving": "Agregando…",
+      "addItemsSubmit": "Agregar al pedido",
+      "addItemsScheduleBlocked": "Agregar productos a pedidos existentes está cerrado en esta franja horaria.",
+      "addItemErrors": {
+        "session": "Tu sesión expiró. Inicia sesión otra vez.",
+        "forbidden": "No puedes agregar productos a este pedido.",
+        "closed": "El pedido ya no acepta productos adicionales.",
+        "windowClosed": "Agregar productos está cerrado en esta franja horaria.",
+        "stock": "No hay suficiente inventario para esa cantidad.",
+        "quantity": "Elige una cantidad válida disponible.",
+        "generic": "No se pudo agregar el producto. Inténtalo de nuevo."
+      },
       "errors": {
         "session": "Tu sesión expiró. Vuelve a iniciar sesión.",
         "forbidden": "No puedes cancelar este pedido con esta cuenta.",

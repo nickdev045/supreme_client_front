@@ -1,8 +1,11 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { OrderActions } from "@/components/shop/order-actions";
+import { AddItemsToOrder } from "@/components/shop/add-items-to-order";
+import { Alert } from "@/components/ui/alert";
 import type { StoreOrder } from "@/lib/api/types";
 import { formatMoney } from "@/lib/format-money";
+import { resolveScheduleBannerText } from "@/lib/order-schedule";
 
 type OrderConfirmationProps = {
   order: StoreOrder;
@@ -29,6 +32,12 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
   const state = orderStateKey(order.state);
   const isPaid = state === "PAID";
   const isCanceled = state === "CANCELED";
+  const additionSchedule =
+    order.add_items_schedule ?? order.order_schedule?.order_additions;
+  const additionScheduleBlocked = additionSchedule?.status === "BLOCK";
+  const deliveryState = order.delivery?.state?.trim().toUpperCase();
+  const additionClosedByStatus =
+    state !== "PENDING" || deliveryState === "ON_THE_WAY" || deliveryState === "DELIVERED";
 
   return (
     <section className="mx-auto max-w-2xl space-y-5">
@@ -87,6 +96,23 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
           <span>{formatMoney(order.total)}</span>
         </p>
       </div>
+
+      {order.can_add_items ? (
+        <AddItemsToOrder
+          orderId={order.id}
+          additionSchedule={additionSchedule}
+          timezone={order.order_schedule?.timezone}
+        />
+      ) : null}
+      {!additionClosedByStatus && additionScheduleBlocked ? (
+        <Alert tone="error">
+          {resolveScheduleBannerText(
+            additionSchedule,
+            t("orderPage.addItemsScheduleBlocked"),
+            order.order_schedule?.timezone,
+          )}
+        </Alert>
+      ) : null}
 
       <OrderActions order={order} />
     </section>
