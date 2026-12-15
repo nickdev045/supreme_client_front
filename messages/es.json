@@ -222,6 +222,7 @@
       "addItemsSaving": "Agregando…",
       "addItemsSubmit": "Agregar al pedido",
       "addItemsScheduleBlocked": "Agregar productos a pedidos existentes está cerrado en esta franja horaria.",
+      "addItemsCutoffPassed": "Pasó la hora de corte de este pedido. Ya no puedes agregar productos.",
       "addItemErrors": {
         "session": "Tu sesión expiró. Inicia sesión otra vez.",
         "forbidden": "No puedes agregar productos a este pedido.",

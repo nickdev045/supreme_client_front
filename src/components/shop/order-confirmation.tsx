@@ -104,7 +104,9 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
           timezone={order.order_schedule?.timezone}
         />
       ) : null}
-      {!additionClosedByStatus && additionScheduleBlocked ? (
+      {!additionClosedByStatus && order.customer_additions_closed_at ? (
+        <Alert tone="error">{t("orderPage.addItemsCutoffPassed")}</Alert>
+      ) : !additionClosedByStatus && additionScheduleBlocked ? (
         <Alert tone="error">
           {resolveScheduleBannerText(
             additionSchedule,

@@ -206,6 +206,7 @@ export type StoreOrder = {
   payment: StoreOrderPayment | null;
   cancellable?: boolean;
   can_add_items?: boolean;
+  customer_additions_closed_at?: string | null;
   add_items_schedule?: ActionScheduleStatus;
   order_schedule?: OrderScheduleEvaluation;
 };

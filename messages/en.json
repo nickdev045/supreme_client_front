@@ -222,6 +222,7 @@
       "addItemsSaving": "Adding…",
       "addItemsSubmit": "Add to order",
       "addItemsScheduleBlocked": "Adding products to existing orders is closed during this time window.",
+      "addItemsCutoffPassed": "The cutoff for this order has passed. You can no longer add products.",
       "addItemErrors": {
         "session": "Your session expired. Sign in again.",
         "forbidden": "You cannot add products to this order.",
