@@ -163,7 +163,7 @@ export type StoreOrderPayment = {
   status: string | null;
 };
 
-export type OrderRestrictionAction = "new_orders" | "order_additions";
+export type OrderRestrictionAction = "new_orders" | "order_additions" | "assisted_sales";
 export type OrderRestrictionMode = "BLOCK" | "ALLOW_WITH_NOTICE";
 export type ActionRestrictionStatus = "OPEN" | "ALLOW_WITH_NOTICE" | "BLOCK";
 
@@ -191,6 +191,7 @@ export type OrderScheduleEvaluation = {
   windows: OrderRestrictionWindow[];
   new_orders: ActionScheduleStatus;
   order_additions: ActionScheduleStatus;
+  assisted_sales?: ActionScheduleStatus;
 };
 
 export type StoreOrder = {
