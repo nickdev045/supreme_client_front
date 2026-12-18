@@ -1,5 +1,10 @@
 import { apiData, apiRequest } from "@/lib/api/client";
-import type { StoreCart, StoreOrder, StoreOrderListResponse } from "@/lib/api/types";
+import type {
+  OrderScheduleEvaluation,
+  StoreCart,
+  StoreOrder,
+  StoreOrderListResponse,
+} from "@/lib/api/types";
 import { hasSellablePrice, toMoneyNumber } from "@/lib/format-money";
 
 export function listStoreCarts(token: string) {
@@ -78,6 +83,13 @@ export function checkoutStoreCart(
   });
 }
 
+export function fetchStoreOrderSchedule(token: string) {
+  return apiData<OrderScheduleEvaluation>("/api/v1/customer/order-schedule", {
+    method: "GET",
+    token,
+  });
+}
+
 export function fetchStoreOrder(token: string, orderId: string) {
   return apiData<StoreOrder>(`/api/v1/customer/orders/${orderId}`, {
     method: "GET",
@@ -90,6 +102,22 @@ export function cancelStoreOrder(token: string, orderId: string) {
     method: "POST",
     token,
     body: {},
+  });
+}
+
+export function addStoreOrderItem(
+  token: string,
+  orderId: string,
+  input: { productId: string; presentationId?: string | null; quantity: number },
+) {
+  return apiData<StoreOrder>(`/api/v1/customer/orders/${orderId}/items`, {
+    method: "POST",
+    token,
+    body: {
+      fk_product: input.productId,
+      ...(input.presentationId ? { fk_product_presentation: input.presentationId } : {}),
+      quantity: input.quantity,
+    },
   });
 }
 

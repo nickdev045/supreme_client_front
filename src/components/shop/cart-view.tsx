@@ -22,13 +22,19 @@ import {
   cartLineTotal,
   cartTotal,
 } from "@/lib/api/cart";
-import type { StoreCart, StoreCartPriceChange } from "@/lib/api/types";
+import type {
+  OrderScheduleEvaluation,
+  StoreCart,
+  StoreCartPriceChange,
+} from "@/lib/api/types";
 import { formatMoney, hasSellablePrice, toMoneyNumber } from "@/lib/format-money";
+import { resolveScheduleBannerText } from "@/lib/order-schedule";
 import { formatClassificationLabel } from "@/lib/shop-query";
 
 type CartViewProps = {
   cart: StoreCart | null;
   addresses: StoreAddress[];
+  orderSchedule?: OrderScheduleEvaluation | null;
 };
 
 function errorMessage(error: string, t: (key: string) => string) {
@@ -38,10 +44,11 @@ function errorMessage(error: string, t: (key: string) => string) {
   if (error === "empty") return t("cartPage.errors.empty");
   if (error === "address") return t("cartPage.errors.address");
   if (error === "noPrice") return t("cartPage.errors.unpriced");
+  if (error === "windowClosed") return t("cartPage.errors.windowClosed");
   return t("cartPage.errors.generic");
 }
 
-export function CartView({ cart, addresses }: CartViewProps) {
+export function CartView({ cart, addresses, orderSchedule = null }: CartViewProps) {
   const t = useTranslations("Shop");
   const router = useRouter();
   const titleId = useId();
@@ -159,9 +166,23 @@ export function CartView({ cart, addresses }: CartViewProps) {
     router.refresh();
   }
 
+  const checkoutSchedule = orderSchedule?.new_orders;
+  const checkoutBlocked = checkoutSchedule?.status === "BLOCK";
+  const checkoutOutOfCoverage = checkoutSchedule?.status === "ALLOW_WITH_NOTICE";
+  const checkoutNoticeText = checkoutSchedule && checkoutSchedule.status !== "OPEN"
+    ? resolveScheduleBannerText(
+        checkoutSchedule,
+        checkoutBlocked
+          ? t("cartPage.scheduleBlocked")
+          : t("cartPage.scheduleOutOfCoverage"),
+        orderSchedule?.timezone,
+      )
+    : null;
+
   const canPlaceOrder =
     items.length > 0
     && !hasUnpricedItems
+    && !checkoutBlocked
     && (deliveryMode === "PICKUP"
       || (addressChoice !== "other" && addressChoice != null)
       || deliveryAddress.trim().length > 0);
@@ -174,6 +195,12 @@ export function CartView({ cart, addresses }: CartViewProps) {
         </h1>
       </div>
 
+      {checkoutBlocked && checkoutNoticeText ? (
+        <Alert tone="error">{checkoutNoticeText}</Alert>
+      ) : null}
+      {checkoutOutOfCoverage && checkoutNoticeText ? (
+        <Alert tone="warning">{checkoutNoticeText}</Alert>
+      ) : null}
       {error ? <Alert tone="error">{error}</Alert> : null}
       {!error && hasUnpricedItems ? (
         <Alert tone="warning">{t("cartPage.errors.unpriced")}</Alert>
@@ -407,7 +434,11 @@ export function CartView({ cart, addresses }: CartViewProps) {
       <ConfirmDialog
         open={confirmOpen}
         title={t("cartPage.confirmTitle")}
-        description={t("cartPage.confirmBody", { total: formatMoney(total) })}
+        description={
+          checkoutOutOfCoverage && checkoutNoticeText
+            ? `${t("cartPage.confirmBody", { total: formatMoney(total) })} ${checkoutNoticeText}`
+            : t("cartPage.confirmBody", { total: formatMoney(total) })
+        }
         confirmLabel={pending ? t("cartPage.placing") : t("cartPage.confirmCta")}
         cancelLabel={t("cartPage.confirmCancel")}
         pending={pending}
