@@ -12,6 +12,7 @@ import { btn } from "@/components/ui/styles";
 import { canCancelStoreOrder } from "@/lib/api/cart";
 import type { StoreOrder } from "@/lib/api/types";
 import { formatMoney } from "@/lib/format-money";
+import { orderStateKey } from "@/lib/order-state";
 
 type OrdersHistoryListProps = {
   initialOrders: StoreOrder[];
@@ -22,14 +23,6 @@ type OrdersHistoryListProps = {
 
 function shortId(id: string) {
   return id.slice(0, 8);
-}
-
-function orderStateKey(state: string) {
-  const normalized = state.trim().toUpperCase();
-  if (normalized === "PAID" || normalized === "PENDING" || normalized === "APPROVED" || normalized === "CANCELED") {
-    return normalized;
-  }
-  return "PAID";
 }
 
 export function OrdersHistoryList({
