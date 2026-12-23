@@ -6,23 +6,11 @@ import { Alert } from "@/components/ui/alert";
 import type { StoreOrder } from "@/lib/api/types";
 import { formatMoney } from "@/lib/format-money";
 import { resolveScheduleBannerText } from "@/lib/order-schedule";
+import { orderStateKey } from "@/lib/order-state";
 
 type OrderConfirmationProps = {
   order: StoreOrder;
 };
-
-function orderStateKey(state: string) {
-  const normalized = state.trim().toUpperCase();
-  if (
-    normalized === "PAID"
-    || normalized === "PENDING"
-    || normalized === "APPROVED"
-    || normalized === "CANCELED"
-  ) {
-    return normalized;
-  }
-  return "PAID";
-}
 
 export async function OrderConfirmation({ order }: OrderConfirmationProps) {
   const t = await getTranslations("Shop");
@@ -30,7 +18,7 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
   const shortId = order.id.slice(0, 8);
   const created = order.created_at ? new Date(order.created_at) : null;
   const state = orderStateKey(order.state);
-  const isPaid = state === "PAID";
+  const isPaid = order.is_paid === true || state === "PAID";
   const isCanceled = state === "CANCELED";
   const additionSchedule =
     order.add_items_schedule ?? order.order_schedule?.order_additions;

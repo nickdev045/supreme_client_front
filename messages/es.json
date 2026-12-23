@@ -256,6 +256,9 @@
         "PAID": "Pagado",
         "PENDING": "Pendiente",
         "APPROVED": "Aprobado",
+        "READY_FOR_SHIPPING": "Listo para despacho",
+        "DELIVERED": "Entregado",
+        "UNKNOWN": "En proceso",
         "CANCELED": "Cancelado"
       }
     },

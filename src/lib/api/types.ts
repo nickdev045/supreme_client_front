@@ -197,6 +197,7 @@ export type OrderScheduleEvaluation = {
 export type StoreOrder = {
   id: string;
   state: string;
+  is_paid?: boolean;
   origin: string;
   created_at: string | null;
   delivery_address?: string | null;
