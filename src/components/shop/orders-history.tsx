@@ -9,6 +9,7 @@ import { buyAgainOrderAction, cancelOrderAction, loadOrdersPageAction } from "@/
 import { Alert } from "@/components/ui/alert";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { btn } from "@/components/ui/styles";
+import { OrderStatusBadge } from "@/components/shop/order-status-badge";
 import { canCancelStoreOrder } from "@/lib/api/cart";
 import type { StoreOrder } from "@/lib/api/types";
 import { formatMoney } from "@/lib/format-money";
@@ -142,10 +143,11 @@ export function OrdersHistoryList({
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="m-0 text-xs font-semibold tracking-wide text-[var(--leaf)] uppercase">
-                    {t(`ordersPage.states.${state}` as "ordersPage.states.PAID")}
-                  </p>
-                  <h2 className="mt-1 mb-1 text-base font-semibold text-[var(--navy)]">
+                  <OrderStatusBadge
+                    state={state}
+                    label={t(`ordersPage.states.${state}` as "ordersPage.states.PAID")}
+                  />
+                  <h2 className="mt-2 mb-1 text-base font-semibold text-[var(--navy)]">
                     {t("orderPage.receipt")} #{shortId(order.id)}
                   </h2>
                   <p className="m-0 text-sm text-[var(--text-muted)]">

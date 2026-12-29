@@ -2,6 +2,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 
 import { OrderActions } from "@/components/shop/order-actions";
 import { AddItemsToOrder } from "@/components/shop/add-items-to-order";
+import { OrderStatusBadge } from "@/components/shop/order-status-badge";
 import { Alert } from "@/components/ui/alert";
 import type { StoreOrder } from "@/lib/api/types";
 import { formatMoney } from "@/lib/format-money";
@@ -30,10 +31,11 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
   return (
     <section className="mx-auto max-w-2xl space-y-5">
       <div>
-        <p className="m-0 text-sm font-semibold tracking-wide text-[var(--leaf)] uppercase">
-          {t(`ordersPage.states.${state}` as "ordersPage.states.PAID")}
-        </p>
-        <h1 className="mt-1 mb-1 text-xl font-bold text-[var(--navy)] sm:text-2xl">
+        <OrderStatusBadge
+          state={state}
+          label={t(`ordersPage.states.${state}` as "ordersPage.states.PAID")}
+        />
+        <h1 className="mt-2 mb-1 text-xl font-bold text-[var(--navy)] sm:text-2xl">
           {t("orderPage.detailTitle")}
         </h1>
         <p className="m-0 text-sm text-[var(--text-muted)]">
