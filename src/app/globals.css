@@ -20,6 +20,18 @@
   --radius-lg: 14px;
   --shop-surface: #f3f3f3;
   --shop-surface-muted: #e8e8e8;
+  --status-pending: #7a4310;
+  --status-pending-bg: #f8ead8;
+  --status-approved: #1a2b4c;
+  --status-approved-bg: #e4eaf3;
+  --status-ready: #1a4f66;
+  --status-ready-bg: #d7eaf1;
+  --status-delivered: #245c34;
+  --status-delivered-bg: #e1f0e5;
+  --status-canceled: #8f2a1f;
+  --status-canceled-bg: #f8e4e1;
+  --status-unknown: #3f4758;
+  --status-unknown-bg: #e8e8e8;
   --background: var(--cream);
   --foreground: var(--text);
 }

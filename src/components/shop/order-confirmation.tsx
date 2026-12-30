@@ -2,27 +2,16 @@ import { getFormatter, getTranslations } from "next-intl/server";
 
 import { OrderActions } from "@/components/shop/order-actions";
 import { AddItemsToOrder } from "@/components/shop/add-items-to-order";
+import { OrderStatusBadge } from "@/components/shop/order-status-badge";
 import { Alert } from "@/components/ui/alert";
 import type { StoreOrder } from "@/lib/api/types";
 import { formatMoney } from "@/lib/format-money";
 import { resolveScheduleBannerText } from "@/lib/order-schedule";
+import { orderStateKey } from "@/lib/order-state";
 
 type OrderConfirmationProps = {
   order: StoreOrder;
 };
-
-function orderStateKey(state: string) {
-  const normalized = state.trim().toUpperCase();
-  if (
-    normalized === "PAID"
-    || normalized === "PENDING"
-    || normalized === "APPROVED"
-    || normalized === "CANCELED"
-  ) {
-    return normalized;
-  }
-  return "PAID";
-}
 
 export async function OrderConfirmation({ order }: OrderConfirmationProps) {
   const t = await getTranslations("Shop");
@@ -30,8 +19,9 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
   const shortId = order.id.slice(0, 8);
   const created = order.created_at ? new Date(order.created_at) : null;
   const state = orderStateKey(order.state);
-  const isPaid = state === "PAID";
+  const isPaid = order.is_paid === true || state === "PAID";
   const isCanceled = state === "CANCELED";
+  const isDelivered = state === "DELIVERED";
   const additionSchedule =
     order.add_items_schedule ?? order.order_schedule?.order_additions;
   const additionScheduleBlocked = additionSchedule?.status === "BLOCK";
@@ -42,18 +32,23 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
   return (
     <section className="mx-auto max-w-2xl space-y-5">
       <div>
-        <p className="m-0 text-sm font-semibold tracking-wide text-[var(--leaf)] uppercase">
-          {t(`ordersPage.states.${state}` as "ordersPage.states.PAID")}
-        </p>
-        <h1 className="mt-1 mb-1 text-xl font-bold text-[var(--navy)] sm:text-2xl">
+        <OrderStatusBadge
+          state={state}
+          label={t(`ordersPage.states.${state}` as "ordersPage.states.PAID")}
+        />
+        <h1 className="mt-2 mb-1 text-xl font-bold text-[var(--navy)] sm:text-2xl">
           {t("orderPage.detailTitle")}
         </h1>
         <p className="m-0 text-sm text-[var(--text-muted)]">
           {isCanceled
             ? t("orderPage.canceledHint")
-            : isPaid
-              ? t("orderPage.subtitlePaid")
-              : t("orderPage.subtitle")}
+            : isDelivered
+              ? order.requires_delivery
+                ? t("orderPage.subtitleDelivered")
+                : t("orderPage.subtitlePickupDelivered")
+              : isPaid
+                ? t("orderPage.subtitlePaid")
+                : t("orderPage.subtitle")}
         </p>
         {created ? (
           <p className="mt-1 mb-0 text-sm text-[var(--text-muted)]">

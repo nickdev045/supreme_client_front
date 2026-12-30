@@ -200,6 +200,8 @@
       "detailTitle": "Your order",
       "subtitle": "Your order was placed and is pending confirmation from the company.",
       "subtitlePaid": "Your payment was recorded and a receipt was created.",
+      "subtitleDelivered": "This order was delivered.",
+      "subtitlePickupDelivered": "This pickup order was handed over.",
       "receipt": "Order",
       "paid": "Paid",
       "deliveryAddress": "Delivery address",
@@ -256,6 +258,9 @@
         "PAID": "Paid",
         "PENDING": "Pending",
         "APPROVED": "Approved",
+        "READY_FOR_SHIPPING": "Ready for shipping",
+        "DELIVERED": "Delivered",
+        "UNKNOWN": "In progress",
         "CANCELED": "Canceled"
       }
     },
