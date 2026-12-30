@@ -21,6 +21,7 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
   const state = orderStateKey(order.state);
   const isPaid = order.is_paid === true || state === "PAID";
   const isCanceled = state === "CANCELED";
+  const isDelivered = state === "DELIVERED";
   const additionSchedule =
     order.add_items_schedule ?? order.order_schedule?.order_additions;
   const additionScheduleBlocked = additionSchedule?.status === "BLOCK";
@@ -41,9 +42,13 @@ export async function OrderConfirmation({ order }: OrderConfirmationProps) {
         <p className="m-0 text-sm text-[var(--text-muted)]">
           {isCanceled
             ? t("orderPage.canceledHint")
-            : isPaid
-              ? t("orderPage.subtitlePaid")
-              : t("orderPage.subtitle")}
+            : isDelivered
+              ? order.requires_delivery
+                ? t("orderPage.subtitleDelivered")
+                : t("orderPage.subtitlePickupDelivered")
+              : isPaid
+                ? t("orderPage.subtitlePaid")
+                : t("orderPage.subtitle")}
         </p>
         {created ? (
           <p className="mt-1 mb-0 text-sm text-[var(--text-muted)]">

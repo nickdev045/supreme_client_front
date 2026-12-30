@@ -200,6 +200,8 @@
       "detailTitle": "Tu pedido",
       "subtitle": "Tu pedido fue registrado y está pendiente de confirmación de la empresa.",
       "subtitlePaid": "El pago quedó registrado y se creó el recibo.",
+      "subtitleDelivered": "Este pedido fue entregado.",
+      "subtitlePickupDelivered": "Este pedido de recogida ya fue entregado.",
       "receipt": "Pedido",
       "paid": "Pagado",
       "deliveryAddress": "Dirección de entrega",
